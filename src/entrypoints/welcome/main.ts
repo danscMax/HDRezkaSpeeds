@@ -25,6 +25,7 @@ import { createBrowserStorageAdapter } from '../../storage/adapter';
 import { defaultSettings, type Settings } from '../../storage/types';
 import { type HChild, h, svgEl } from '../../ui/dom-h';
 import { vsFilledGearIcon, vsIcon } from '../../ui/icons';
+import { pauseAnimationsWhenHidden } from '../../utils/window-visibility';
 
 declare const __VS_VERSION__: string | undefined;
 const SCRIPT_VERSION = typeof __VS_VERSION__ === 'string' ? __VS_VERSION__ : '0.1.0';
@@ -57,7 +58,10 @@ function disconnectAllObservers(): void {
 }
 
 const root = document.getElementById('welcome-app');
-if (root) void renderWelcome(root);
+if (root) {
+  pauseAnimationsWhenHidden();
+  void renderWelcome(root);
+}
 
 async function renderWelcome(host: HTMLElement, langOverride?: Lang): Promise<void> {
   disconnectAllObservers();
@@ -124,7 +128,7 @@ async function renderWelcome(host: HTMLElement, langOverride?: Lang): Promise<vo
     renderTips(t),
     renderDonate(t),
     renderCta(t),
-    h('div', { class: 'welcome-version' }, `v${SCRIPT_VERSION} · hdrezka-speeds`),
+    h('div', { class: 'welcome-version' }, `v${SCRIPT_VERSION} - hdrezka-speeds`),
   );
 
   wireHoverGroups(host);

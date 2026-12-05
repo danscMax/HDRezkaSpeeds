@@ -2,7 +2,7 @@
  * Settings modal builder — pure function from (settings, i18n, options) to a
  * `DocumentFragment` ready to be passed to `Element.replaceChildren()`.
  *
- * Three tabs: General, Shortcuts, Diagnostics. The active tab is preserved
+ * The active settings tab is preserved
  * across re-renders by passing `activeTab` from the parent state.
  *
  * Originally emitted an HTML string; rewritten 2026-04-28 to programmatic
@@ -115,7 +115,7 @@ function vsSegmentedOption(
 /* Tab panels                                                                 */
 /* -------------------------------------------------------------------------- */
 
-function generalTab(opts: ModalRenderOptions, hidden: boolean): HTMLElement {
+function generalTab(opts: ModalRenderOptions): HTMLElement {
   const { settings, site, i18n } = opts;
   const t = i18n.t;
   const sel = (v: string): string => (v === settings.sliderPosition ? 'true' : 'false');
@@ -482,11 +482,7 @@ function generalTab(opts: ModalRenderOptions, hidden: boolean): HTMLElement {
 
   return h(
     'div',
-    {
-      class: 'vs-tab-panel',
-      'data-vs-panel': 'general',
-      'aria-hidden': hidden ? 'true' : 'false',
-    },
+    { class: 'vs-tab-panel' },
     sliderPosSection,
     presetSection,
     sliderRangeSection,
@@ -520,16 +516,12 @@ function formatPresetLabel(s: number): string {
   return `${s.toFixed(2).replace(/0+$/, '').replace(/\.$/, '')}x`;
 }
 
-function hotkeysTab(opts: ModalRenderOptions, hidden: boolean): HTMLElement {
+function hotkeysTab(opts: ModalRenderOptions): HTMLElement {
   const { settings, i18n } = opts;
   const t = i18n.t;
   return h(
     'div',
-    {
-      class: 'vs-tab-panel',
-      'data-vs-panel': 'hotkeys',
-      'aria-hidden': hidden ? 'true' : 'false',
-    },
+    { class: 'vs-tab-panel' },
     h('p', { class: 'vs-help-text' }, t('hotkeys.help')),
     generateHotkeyBlock(
       'speedUp',
@@ -615,7 +607,7 @@ function hotkeysTab(opts: ModalRenderOptions, hidden: boolean): HTMLElement {
   );
 }
 
-function mirrorsTab(opts: ModalRenderOptions, hidden: boolean): HTMLElement {
+function mirrorsTab(opts: ModalRenderOptions): HTMLElement {
   const t = opts.i18n.t;
   const vm = opts.mirrors;
 
@@ -650,11 +642,7 @@ function mirrorsTab(opts: ModalRenderOptions, hidden: boolean): HTMLElement {
 
   return h(
     'div',
-    {
-      class: 'vs-tab-panel',
-      'data-vs-panel': 'mirrors',
-      'aria-hidden': hidden ? 'true' : 'false',
-    },
+    { class: 'vs-tab-panel' },
     ...header,
     // Caller guarantees opts.mirrors when this tab is reachable (the tab
     // button itself renders only when the view model is present).
@@ -662,16 +650,12 @@ function mirrorsTab(opts: ModalRenderOptions, hidden: boolean): HTMLElement {
   );
 }
 
-function diagTab(opts: ModalRenderOptions, hidden: boolean): HTMLElement {
+function diagTab(opts: ModalRenderOptions): HTMLElement {
   const { i18n } = opts;
   const t = i18n.t;
   return h(
     'div',
-    {
-      class: 'vs-tab-panel',
-      'data-vs-panel': 'diag',
-      'aria-hidden': hidden ? 'true' : 'false',
-    },
+    { class: 'vs-tab-panel' },
     // UX-027: one plain-language line about what the check actually
     // verifies — without it "Run check" was a mystery button for
     // non-technical users.
@@ -785,21 +769,15 @@ function diagTab(opts: ModalRenderOptions, hidden: boolean): HTMLElement {
   );
 }
 
-function donateTab(opts: ModalRenderOptions, hidden: boolean): HTMLElement {
-  return h(
-    'div',
-    {
-      class: 'vs-tab-panel vs-tab-panel-donate',
-      'data-vs-panel': 'donate',
-      'aria-hidden': hidden ? 'true' : 'false',
-    },
-    renderDonateSection(opts.i18n),
-  );
+function donateTab(opts: ModalRenderOptions): HTMLElement {
+  return h('div', { class: 'vs-tab-panel vs-tab-panel-donate' }, renderDonateSection(opts.i18n));
 }
 
 /* -------------------------------------------------------------------------- */
 /* Top-level                                                                  */
 /* -------------------------------------------------------------------------- */
+
+let settingsMenuId = 0;
 
 export function renderSettingsMenu(opts: ModalRenderOptions): DocumentFragment {
   const { i18n, scriptVersion, settings } = opts;
@@ -872,87 +850,53 @@ export function renderSettingsMenu(opts: ModalRenderOptions): DocumentFragment {
   );
   void scriptVersion;
 
-  const tabs = h(
-    'div',
-    { class: 'vs-tabs', role: 'tablist' },
-    h(
-      'button',
-      {
-        class: 'vs-tab',
-        role: 'tab',
-        'data-vs-tab': 'general',
-        'aria-selected': activeTab === 'general' ? 'true' : 'false',
-        title: t('tabs.general.tip'),
-      },
-      t('tabs.general'),
-    ),
-    h(
-      'button',
-      {
-        class: 'vs-tab',
-        role: 'tab',
-        'data-vs-tab': 'hotkeys',
-        'aria-selected': activeTab === 'hotkeys' ? 'true' : 'false',
-        title: t('tabs.shortcuts.tip'),
-      },
-      t('tabs.shortcuts'),
-    ),
-    opts.mirrors
-      ? h(
-          'button',
-          {
-            class: 'vs-tab',
-            role: 'tab',
-            'data-vs-tab': 'mirrors',
-            'aria-selected': activeTab === 'mirrors' ? 'true' : 'false',
-            title: t('tabs.mirrors.tip'),
-          },
-          t('tabs.mirrors'),
-        )
-      : null,
-    h(
-      'button',
-      {
-        class: 'vs-tab',
-        role: 'tab',
-        'data-vs-tab': 'diag',
-        'aria-selected': activeTab === 'diag' ? 'true' : 'false',
-        title: t('tabs.diag.tip'),
-      },
-      t('tabs.diag'),
-    ),
-    h(
-      'button',
-      {
-        class: 'vs-tab vs-tab-donate',
-        role: 'tab',
-        'data-vs-tab': 'donate',
-        'aria-selected': activeTab === 'donate' ? 'true' : 'false',
-        title: t('tabs.donate.tip'),
-      },
-      t('tabs.donate'),
-    ),
-  );
+  const tabDefinitions: {
+    tab: ActiveTab;
+    label: string;
+    render: (options: ModalRenderOptions) => HTMLElement;
+  }[] = [
+    { tab: 'general', label: 'tabs.general', render: generalTab },
+    { tab: 'hotkeys', label: 'tabs.shortcuts', render: hotkeysTab },
+    ...(opts.mirrors
+      ? [{ tab: 'mirrors' as const, label: 'tabs.mirrors', render: mirrorsTab }]
+      : []),
+    { tab: 'diag', label: 'tabs.diag', render: diagTab },
+    { tab: 'donate', label: 'tabs.donate', render: donateTab },
+  ];
+  const menuId = ++settingsMenuId;
+  const tabs = h('div', { class: 'vs-tabs', role: 'tablist', 'aria-label': t('menu.title') });
+  const body = h('div', { class: 'vs-menu-body' });
+  for (const { tab, label, render } of tabDefinitions) {
+    const active = tab === activeTab;
+    const tabId = `vs-settings-${menuId}-tab-${tab}`;
+    const panelId = `vs-settings-${menuId}-panel-${tab}`;
+    tabs.append(
+      h(
+        'button',
+        {
+          type: 'button',
+          id: tabId,
+          class: tab === 'donate' ? 'vs-tab vs-tab-donate' : 'vs-tab',
+          role: 'tab',
+          'data-vs-tab': tab,
+          'aria-selected': String(active),
+          'aria-controls': panelId,
+          tabindex: active ? 0 : -1,
+          title: t(`${label}.tip`),
+        },
+        t(label),
+      ),
+    );
 
-  // Audit 2026-05-10: wrap tab panels in a dedicated scroll container
-  // (.vs-menu-body) so header + tabs stay pinned at the top regardless
-  // of how tall the active tab grows.
-  //
-  // Audit 2026-05-11 W2.4 (PERF-001 + PERF-002): only render the
-  // ACTIVE tab. Tab switch re-runs rerenderSettings() so this is a
-  // pure cost reduction. attachSettingsHandlers' querySelectorAll
-  // walks are now scoped to the single active panel automatically.
-  const activePanel =
-    activeTab === 'general'
-      ? generalTab(opts, false)
-      : activeTab === 'hotkeys'
-        ? hotkeysTab(opts, false)
-        : activeTab === 'mirrors'
-          ? mirrorsTab(opts, false)
-          : activeTab === 'diag'
-            ? diagTab(opts, false)
-            : donateTab(opts, false);
-  const body = h('div', { class: 'vs-menu-body' }, activePanel);
+    // Keep every aria-controls target in the DOM and build only the active panel's content.
+    const panel = active ? render(opts) : h('div', { hidden: true });
+    panel.id = panelId;
+    panel.dataset.vsPanel = tab;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tabId);
+    if (active) panel.tabIndex = 0;
+    body.append(panel);
+  }
 
   return fragment(header, tabs, body);
 }

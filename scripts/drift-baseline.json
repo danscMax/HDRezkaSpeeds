@@ -3,16 +3,16 @@
   "src/discovery/selectors.ts": "b709fd93fd191e1a525186680a079b7791217aafff3ba9ebef99d36e1b5b17a8",
   "src/discovery/validators.ts": "f1eda304c7c9d04677faf0c621f91dbf4faed088b4eb2a47b1317373b7b72403",
   "src/health/report.ts": "359d155a1b7dfb0e53a93dff11144202ed06a9a8c01b97ee9de09429a4b0917e",
-  "src/i18n/dict.ts": "6ee072a965a508846feafac2347c2a94981398110e972f2d1626ad9fc4cd99a6",
+  "src/i18n/dict.ts": "c9c8a7c4a4727d096defdff783a27796653be8177ff890eac446ade4d6e313f1",
   "src/storage/settings-store.ts": "df835afd4f4b805b76c0b3b2fb20faf8293403fdca4facee261e42c23d14ebe4",
   "src/storage/types.ts": "ea1d7d697108e1d9862e4fdeedf89b4aed998a6898fbc671315268f3ff542a69",
   "src/ui/insertion.ts": "19d921b10ec4bc60796366be45bce1ff5e6a95a6e7e25ce76560df12bd2dd62a",
-  "src/ui/panel.ts": "83eff778d650bed8c00af1f26cfbc4e4372cdc375f690c677f5015c637c34cc5",
+  "src/ui/panel.ts": "22b2cc85e8cfa7f6c5d98041439fed782f885baf3fae16b51ded5bdecbab9d0b",
   "src/ui/settings/export-import.ts": "40e54d4471f60e6495c1aad767fd70cd779b60e9cce61dc0102435b46a3071ce",
-  "src/ui/settings/handlers.ts": "13c5eb16021d0088ab48a9fba1404fe3fd40faf9fc74eb0c29b8fa25817df613",
-  "src/ui/settings/modal.ts": "5c2cc02b56a4e64590463110afc79ebb92eaa25ad368199dfb9361c99a7c9e3b",
-  "src/ui/styles.ts": "393d8c1f281d56e2f516633d128fc719915531d2bd83f2828415dcec9241ef84",
+  "src/ui/settings/handlers.ts": "8e880ea082a8b1533ee629e8d9a8e684dbd31eea937bcc0df1dc44d99dae4334",
+  "src/ui/settings/modal.ts": "ef485f838a0f5cc8f0177355092caabe5e1bdf05382d5c4ebda127b22f9b81d2",
+  "src/ui/styles.ts": "0d2f816b7ca5ec4233da0fceb5d720f30ba18ed97b0de9216d061bea66de857b",
   "src/storage/speed-store.ts": "164f42a41d9d63300a31ea08518946d56c493bb5ac9ffa021059e9dc5fbb78c3",
   "src/health/types.ts": "4219552da23a876f2c970a9f320792924cae5765366d5dd089ec93b3fc444ca7",
-  "src/ui/settings/diag-status.ts": "98e28cf7e29bb99486be16b6dc8ee3f2b072653145fc97360073ffd60607aa01"
+  "src/ui/settings/diag-status.ts": "95a81e375667bff050201df4c13d1ebfb0d0b195f19bedf5c5df3b2c5a642194"
 }

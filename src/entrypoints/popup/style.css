@@ -50,37 +50,12 @@ html[data-vs-theme="light"] .vs-popup-diag-hint {
   color: rgba(15, 15, 15, 0.55);
 }
 
-/* Popup sizing — pin width + height so the window does not shift when
- * the user switches tabs (audit feedback 2026-04-28).
- *
- * Background:
- *   - Chrome's toolbar popup samples body dimensions once shortly after
- *     the HTML loads. The settings-menu's intrinsic width can shift by
- *     a few px between tabs (different scrollbar visibility, different
- *     content widths), and the popup window picked up the new value on
- *     each render.
- *
- * Strategy (CSS-Tricks / MDN best practice 2026):
- *   1. html { width: 380px }       — hard-pin the popup window width.
- *   2. html { min-height: 500px }  — open at ~natural menu height.
- *   3. body { min-height: 100vh }  — body fills the html container
- *      (matches the WXT React/Vue starter templates verbatim).
- *
- * The matching `.vs-popup-shell .settings-menu` override below removes
- * the in-player max-height + overflow:auto so the popup body can grow
- * naturally without spawning an internal scrollbar (which used to
- * appear on the General tab and pull the content sideways).
- */
-/* Hard-pin the popup width on BOTH html and body. Some Firefox builds
-   sample body's intrinsic width on first paint and shrink the popup
-   window to whatever the body wants — and the synchronous skeleton's
-   intrinsic width is much smaller than 380px (vertical column of
-   pills, vertical text fragments). Min-width belts-and-braces so the
-   sample never reads below 380. Audit 0.2.1: users reported popup
-   collapsing to ~60px after install. */
+/* Keep the Firefox toolbar popup from collapsing to shrink-to-fit width on first paint
+   (Audit 0.2.1) while still clamping cleanly on narrower 130%-zoom viewports. */
 html, body {
   width: 420px;
-  min-width: 420px;
+  min-width: 320px;
+  max-width: 100vw;
 }
 html {
   scrollbar-width: thin;
@@ -93,8 +68,18 @@ body {
   min-height: 0;
 }
 .vs-popup-shell {
+  box-sizing: border-box;
   width: 100%;
-  min-width: 420px;
+  min-width: 0;
+  padding: 12px;
+}
+@media (max-width: 399px) {
+  .vs-popup-shell .vs-tabs { flex-wrap: wrap; }
+  .vs-popup-shell .vs-tab {
+    flex: 1 1 auto;
+    padding-inline: 4px;
+  }
+  .vs-popup-shell .vs-tab svg { display: none; }
 }
 /* Access banner. Only rendered when the extension holds no permission for
    HDRezka, i.e. when nothing else in this popup can work anyway — so it is
@@ -174,10 +159,6 @@ html[data-vs-theme="light"] body::-webkit-scrollbar-thumb:hover {
   background: rgba(0, 0, 0, 0.34);
 }
 
-.vs-popup-shell {
-  padding: 12px;
-}
-
 .vs-popup-loading,
 .vs-popup-empty {
   padding: 24px 16px;
@@ -235,6 +216,17 @@ html[data-vs-theme="light"] body::-webkit-scrollbar-thumb:hover {
   gap: 12px;
   padding: 14px 16px;
 }
+.vs-popup-skeleton .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 .vs-skel-header {
   display: flex;
 }
@@ -281,6 +273,15 @@ html[data-vs-theme="light"] body::-webkit-scrollbar-thumb:hover {
 @keyframes vs-skel-pulse {
   0%, 100% { opacity: 0.55; }
   50%      { opacity: 0.9; }
+}
+html.iv-window-hidden .vs-popup-skeleton * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vs-popup-skeleton * {
+    animation: none !important;
+    animation-delay: 0s !important;
+  }
 }
 
 /* Diag tab "open in player" hint */

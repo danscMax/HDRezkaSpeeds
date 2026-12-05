@@ -27,6 +27,7 @@ import type { DiagnosticsPort, DiscoveryPort, Site, UiPort } from '../../app/por
 import { storageKeysFor } from '../../config';
 import { hasAnySiteAccess } from '../../health/permission-badge';
 import type { DiagnosticReport } from '../../health/types';
+import { detectBrowserLang } from '../../i18n/detect';
 import { createTranslator } from '../../i18n/translator';
 import { detectSite } from '../../sites/detect';
 import {
@@ -51,17 +52,13 @@ import {
 } from '../../storage/mirrors-store';
 import { createSettingsStore } from '../../storage/settings-store';
 import { createSpeedStore } from '../../storage/speed-store';
-import {
-  type ActiveTab,
-  attachSettingsHandlers,
-  injectStyles,
-  renderSettingsMenu,
-  showNotification,
-} from '../../ui';
+import { type ActiveTab, injectStyles, renderSettingsMenu, showNotification } from '../../ui';
 import { h } from '../../ui/dom-h';
+import { attachSettingsHandlers, captureSettingsFocus } from '../../ui/settings/handlers';
 import type { MirrorsViewModel } from '../../ui/settings/modal';
 import { needsDetachedGrant } from '../../ui/surface-policy';
 import { createLogger } from '../../utils/logger';
+import { pauseAnimationsWhenHidden } from '../../utils/window-visibility';
 
 declare const __VS_VERSION__: string | undefined;
 const SCRIPT_VERSION = typeof __VS_VERSION__ === 'string' ? __VS_VERSION__ : '0.1.0';
@@ -80,6 +77,7 @@ console.info('[HDREZKA-SPEEDS] popup loaded');
 
 const root = document.getElementById('app');
 if (root) {
+  pauseAnimationsWhenHidden();
   // Set a temporary dark theme on <html> so the synchronous skeleton
   // never flashes light before async storage read settles. The async
   // path below overrides with the persisted lastSeenTheme as soon as
@@ -103,18 +101,24 @@ if (root) {
 /**
  * Synchronous skeleton — same outer shape as the final settings menu so
  * the popup window size is correct before any async work completes.
- * Translator hasn't loaded yet, so labels are language-neutral
- * placeholders that get replaced by the real menu in milliseconds.
+ * The loading label uses the browser language until settings are available.
  */
 function renderInitialShell(host: HTMLElement): void {
+  const lang = detectBrowserLang();
+  const { t } = createTranslator(lang);
   host.replaceChildren(
     h(
       'div',
-      { class: 'settings-menu vs-popup-skeleton' },
-      h('div', { class: 'vs-skel-header' }, h('div', { class: 'vs-skel-line vs-skel-w-60' })),
+      { class: 'settings-menu vs-popup-skeleton', role: 'status' },
+      h('span', { class: 'sr-only', lang }, t('popup.loading')),
       h(
         'div',
-        { class: 'vs-skel-tabs' },
+        { class: 'vs-skel-header', 'aria-hidden': 'true' },
+        h('div', { class: 'vs-skel-line vs-skel-w-60' }),
+      ),
+      h(
+        'div',
+        { class: 'vs-skel-tabs', 'aria-hidden': 'true' },
         h('div', { class: 'vs-skel-pill' }),
         h('div', { class: 'vs-skel-pill' }),
         h('div', { class: 'vs-skel-pill' }),
@@ -123,7 +127,7 @@ function renderInitialShell(host: HTMLElement): void {
       ),
       h(
         'div',
-        { class: 'vs-skel-body' },
+        { class: 'vs-skel-body', 'aria-hidden': 'true' },
         h('div', { class: 'vs-skel-line vs-skel-w-40' }),
         h('div', { class: 'vs-skel-block' }),
         h('div', { class: 'vs-skel-line vs-skel-w-40' }),
@@ -338,7 +342,8 @@ async function bootstrapPopup(host: HTMLElement): Promise<void> {
     (activeTabInfo.hostname !== null &&
       isCoveredByHostList(activeTabInfo.hostname, mirrorsVm.userHosts));
   let activeTab: ActiveTab = tabSupported ? 'general' : 'mirrors';
-  function rerender(): void {
+  function rerender(): HTMLElement {
+    const restoreFocus = captureSettingsFocus(host);
     const menu = h(
       'div',
       { class: 'settings-menu' },
@@ -449,6 +454,7 @@ async function bootstrapPopup(host: HTMLElement): Promise<void> {
     }
     children.push(menu);
     host.replaceChildren(...children);
+    restoreFocus(menu);
     attachSettingsHandlers(menu, ctx, {
       setActiveTab: (t) => {
         activeTab = t;
@@ -626,6 +632,7 @@ async function bootstrapPopup(host: HTMLElement): Promise<void> {
     // Kick the live reachability probe when the Mirrors tab is shown so the
     // built-in chips light up (green = working). No-op after the first probe.
     if (activeTab === 'mirrors') probeReach();
+    return menu;
   }
 
   // Re-init translator on language switch. Subscriber fires on every

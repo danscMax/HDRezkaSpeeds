@@ -26,7 +26,7 @@ import { vsFilledGearIcon, vsIcon } from './icons';
 import { disposeNotificationStack } from './notifications';
 import { disposeSpeedPopup } from './popup';
 import { refreshDiagnosticStatus } from './settings/diag-status';
-import { attachSettingsHandlers } from './settings/handlers';
+import { attachSettingsHandlers, captureSettingsFocus } from './settings/handlers';
 import { type ActiveTab, type MirrorsViewModel, renderSettingsMenu } from './settings/modal';
 import { renderSlider, setSliderRange, setSliderValue, updateSliderFill } from './slider';
 
@@ -524,8 +524,12 @@ export function createPanel(opts: CreatePanelOptions): PanelHandle {
         return;
       }
       if (ev.key === 'Tab') {
-        const focusables = settingsMenu.querySelectorAll<HTMLElement>(
-          'button, [href], input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])',
+        const focusables = Array.from(
+          settingsMenu.querySelectorAll<HTMLElement>(
+            'button, [href], input:not([type="hidden"]), select, textarea, [tabindex]',
+          ),
+        ).filter(
+          (el) => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length,
         );
         if (focusables.length === 0) return;
         const first = focusables[0]!;
@@ -559,7 +563,8 @@ export function createPanel(opts: CreatePanelOptions): PanelHandle {
   });
 
   // ----- Settings re-renderer -----
-  function rerenderSettings(): void {
+  function rerenderSettings(): HTMLElement {
+    const restoreFocus = captureSettingsFocus(settingsMenu);
     // Dispose the previous menu's listeners first. Bounds the listener
     // count to the current render's needs.
     if (menuRegistry) menuRegistry.dispose();
@@ -594,6 +599,7 @@ export function createPanel(opts: CreatePanelOptions): PanelHandle {
       if (body) body.scrollTop = scrollTop;
     }
 
+    restoreFocus(settingsMenu);
     attachSettingsHandlers(settingsMenu, menuCtx, {
       setActiveTab: (t) => {
         activeTab = t;
@@ -668,6 +674,7 @@ export function createPanel(opts: CreatePanelOptions): PanelHandle {
     // when the active tab is swapped (Diagnostics tab is wider than
     // General). Cheap, runs only when the menu is open.
     adjustMenuPosition();
+    return settingsMenu;
   }
 
   // Layout applier. Mirrors .user.js:4854-4894 (`applyLayout`) -- see the

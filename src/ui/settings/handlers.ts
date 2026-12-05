@@ -3,9 +3,8 @@
  * mutates settings. Every listener registers via ctx.cleanup so the
  * registry tears them down on dispose (audit C3).
  *
- * The host module gives us the modal root + a `rerender()` callback. We
- * never re-render from inside; we just update settings. The modal's
- * SettingsStore subscription drives the re-render externally.
+ * The host supplies the modal root and owns re-rendering. Tab switches use
+ * its callback to move focus to the selected tab in the newly rendered DOM.
  *
  * Ported from .user.js:4370-4615 (attachSettingsHandlers).
  */
@@ -23,7 +22,6 @@ import {
   type MirrorRejectReason,
 } from '../../storage/mirrors-store';
 import { defaultSettings, type Hotkey, type SliderPosition } from '../../storage/types';
-import { refreshDiagnosticStatus } from './diag-status';
 import { exportSettingsToFile, openImportPicker } from './export-import';
 import type { HotkeyAction } from './hotkey-block';
 import type { ActiveTab } from './modal';
@@ -87,8 +85,8 @@ function openFeedbackPage(attachDiagnostics = false): void {
 export interface SettingsHandlersDeps {
   /** Update which tab is rendered next time. The host re-renders. */
   setActiveTab: (tab: ActiveTab) => void;
-  /** Notify host that the modal needs a fresh paint. */
-  rerender: () => void;
+  /** Re-render synchronously and return the current menu root. */
+  rerender: () => Element;
   /** Discovery cache + diag actions delegate to these. */
   onDiag: (action: 'recheck' | 'copy' | 'purge-cache' | 'full-reset') => void;
   /** Optional toggles for KillSwitch (Wave 1.9). */
@@ -134,26 +132,71 @@ function flagInvalid(el: HTMLElement | null | undefined, on: boolean): void {
   else el.removeAttribute('aria-invalid');
 }
 
+const SELECTED_TAB = '[role="tab"][aria-selected="true"]';
+
+/** Preserve keyboard focus when a storage update or probe replaces the settings DOM. */
+export function captureSettingsFocus(root: Element): (menu: Element) => void {
+  const active = root.ownerDocument.activeElement;
+  let selector: string | undefined;
+  if (active && root.contains(active)) {
+    if (active.matches('[role="tab"]')) {
+      selector = SELECTED_TAB;
+    } else if (active instanceof HTMLInputElement && active.matches('.vs-toggle input[name]')) {
+      selector = `.vs-toggle input[name="${CSS.escape(active.name)}"]`;
+    }
+  }
+  return (menu) => {
+    if (selector) menu.querySelector<HTMLElement>(selector)?.focus();
+  };
+}
+
 export function attachSettingsHandlers(
   menuRoot: Element,
   ctx: AppContext,
   deps: SettingsHandlersDeps,
 ): void {
   // ----- Tabs -----
-  for (const btn of Array.from(menuRoot.querySelectorAll<HTMLButtonElement>('[data-vs-tab]'))) {
-    ctx.cleanup.addEventListener(btn, 'click', () => {
-      const tab = btn.dataset.vsTab as ActiveTab | undefined;
-      if (!tab) return;
-      deps.setActiveTab(tab);
-      deps.rerender();
-      // Auto-refresh diagnostics when user switches TO that tab so they
-      // see fresh status instead of "Not checked yet" stale text.
-      // Mirror .user.js:4385 (audit C3.1). The rerender above wipes
-      // the old DOM, so the refresh must run AFTER it: schedule into
-      // the next frame to land on the freshly-rendered nodes.
-      if (tab === 'diag') {
-        requestAnimationFrame(() => refreshDiagnosticStatus(menuRoot, ctx));
+  const tabs = Array.from(menuRoot.querySelectorAll<HTMLButtonElement>('[data-vs-tab]'));
+  const isEnabled = (tab: HTMLButtonElement): boolean =>
+    !tab.matches(':disabled, [aria-disabled="true"]');
+  const activateTab = (button: HTMLButtonElement): void => {
+    const tab = button.dataset.vsTab as ActiveTab | undefined;
+    if (!tab || !isEnabled(button)) return;
+    if (button.getAttribute('aria-selected') === 'true') {
+      button.focus();
+      return;
+    }
+    deps.setActiveTab(tab);
+    const currentMenu = deps.rerender();
+    currentMenu.querySelector<HTMLElement>(SELECTED_TAB)?.focus();
+  };
+
+  for (const button of tabs) {
+    ctx.cleanup.addEventListener(button, 'click', () => activateTab(button));
+    ctx.cleanup.addEventListener(button, 'keydown', (rawEvent) => {
+      const event = rawEvent as KeyboardEvent;
+      const { key } = event;
+      if (key !== 'ArrowLeft' && key !== 'ArrowRight' && key !== 'Home' && key !== 'End') return;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      const enabled = tabs.filter(isEnabled);
+      if (enabled.length === 0) return;
+
+      let next: HTMLButtonElement;
+      if (key === 'Home') {
+        next = enabled[0]!;
+      } else if (key === 'End') {
+        next = enabled[enabled.length - 1]!;
+      } else {
+        const rtl = getComputedStyle(button).direction === 'rtl';
+        const step = (key === 'ArrowRight') !== rtl ? 1 : -1;
+        const index = enabled.indexOf(button);
+        const start = index < 0 && step < 0 ? 0 : index;
+        next = enabled[(start + step + enabled.length) % enabled.length]!;
       }
+      activateTab(next);
     });
   }
 
@@ -491,7 +534,7 @@ export function attachSettingsHandlers(
             : found;
       })();
     }
-    // Live progress of the sweep the button started: "12 of 35 · ~2 s left"
+    // Live progress of the sweep the button started: "12 of 35, ~2 s left"
     // over a thin accent bar, so the seconds of windows hopping across the
     // monitors read as work in progress, not as something going wrong.
     // Relayed by the content script from the worker (see index.ts).

@@ -70,7 +70,7 @@ function describeSpeedMemory(ctx: AppContext): string {
     t('diag.memory.global', { speed: Number.isNaN(global) ? '?' : fmt(global) }),
     t('diag.memory.playing', { speed: playing === null ? '?' : fmt(playing) }),
   ];
-  return parts.join(' · ');
+  return parts.join(', ');
 }
 
 function projectReport(ctx: AppContext): DiagViewModel {

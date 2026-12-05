@@ -321,3 +321,12 @@ html, body {
   .fb-rating-btn { padding: 10px 4px; font-size: 12px; }
   .fb-rating-emoji { font-size: 16px; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    animation-delay: 0s !important;
+    transition: none !important;
+    transition-delay: 0s !important;
+  }
+}

@@ -95,6 +95,7 @@ import type { PanelMirrors } from './ui/panel';
 import type { MirrorsViewModel } from './ui/settings/modal';
 import { createLogger } from './utils/logger';
 import { detectAndClaim, release as releaseCoexistMarker } from './utils/tm-coexist';
+import { pauseAnimationsWhenHidden } from './utils/window-visibility';
 
 declare const __VS_VERSION__: string | undefined;
 const SCRIPT_VERSION = typeof __VS_VERSION__ === 'string' ? __VS_VERSION__ : '0.1.0';
@@ -418,6 +419,7 @@ export async function bootstrap(
 
   // 7. Inject styles, build panel, build real UiPort.
   injectStyles(site);
+  ctx.cleanup.add(pauseAnimationsWhenHidden());
   const panel = createPanel({
     ctx,
     scriptVersion: SCRIPT_VERSION,
@@ -1405,6 +1407,8 @@ function attachToVideo(
 
 function shouldSkipHotkey(ev: KeyboardEvent): boolean {
   const target = ev.target as Element | null;
+  // Settings controls own arrow, Home, End, and activation keys inside the menu.
+  if (target instanceof Element && target.closest('.settings-menu')) return true;
   if (target instanceof HTMLInputElement) {
     const t = target.type.toLowerCase();
     if (

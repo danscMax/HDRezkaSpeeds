@@ -411,7 +411,9 @@ html[data-vs-theme="dark"] {
   --vs-menu-active-fg: #ffffff;
   --vs-menu-active-glow: 0 2px 10px rgba(var(--vs-accent-rgb), 0.35);
   --vs-menu-active-glow-hover: 0 3px 14px rgba(var(--vs-accent-rgb), 0.5);
-  /* Toggle ON — site-aware accent. */
+  /* Toggle colors. The ON state follows the site accent. */
+  --vs-toggle-off-bg: #707079;
+  --vs-toggle-off-border: #93939b;
   --vs-toggle-on: var(--vs-accent-dark);
 }
 html[data-vs-theme="light"] {
@@ -449,6 +451,8 @@ html[data-vs-theme="light"] {
   --vs-menu-active-fg: #ffffff;
   --vs-menu-active-glow: 0 2px 10px rgba(var(--vs-accent-rgb), 0.35);
   --vs-menu-active-glow-hover: 0 3px 14px rgba(var(--vs-accent-rgb), 0.5);
+  --vs-toggle-off-bg: #84848c;
+  --vs-toggle-off-border: #64646d;
   --vs-toggle-on: var(--vs-accent-dark);
 }
 
@@ -886,7 +890,6 @@ html[data-vs-theme="dark"] .speed-button.pinned:not(.active)::after {
 .speed-button:focus-visible,
 .vs-pin-button:focus-visible,
 .vs-gear-button:focus-visible,
-.vs-tab:focus-visible,
 .vs-preset-pill:focus-visible,
 .vs-segmented-option:focus-visible,
 .vs-icon-button:focus-visible,
@@ -1342,7 +1345,7 @@ html[data-vs-theme="light"] #speed-popup.speed-popup[data-vs-site="hdrezka"] {
 .settings-menu.show {
   display: flex;
   flex-direction: column;
-  animation: vs-menu-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: vs-menu-in 195ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 .settings-menu[data-vs-flip="left"] {
   right: auto;
@@ -1490,7 +1493,7 @@ html[data-vs-theme="light"] #speed-popup.speed-popup[data-vs-site="hdrezka"] {
   cursor: pointer;
   opacity: 0.55;
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1506,13 +1509,12 @@ html[data-vs-theme="light"] #speed-popup.speed-popup[data-vs-site="hdrezka"] {
   transition: color 160ms ease, opacity 160ms ease;
 }
 .vs-tab:hover { opacity: 0.85; }
-.vs-tab[aria-selected="true"] {
-  opacity: 1;
-  /* Bold-weight + accent indicator. Earlier the only signal was the
-     1px accent underline + opacity diff — not a strong enough non-
-     colour cue (audit MAJ-8). Bold makes the active tab readable
-     even in deuteranopia simulation. */
-  font-weight: 700;
+.vs-tab[aria-selected="true"],
+.vs-tab:focus-visible { opacity: 1; }
+.vs-tab:focus-visible,
+.vs-tab-panel:focus-visible {
+  outline: 2px solid var(--vs-text-primary);
+  outline-offset: -2px;
 }
 /* VIS-003: a short centred indicator pill instead of border-bottom.
    The border spanned the tab's whole flex cell — on narrow popups it
@@ -1546,7 +1548,6 @@ html[data-vs-theme="light"] #speed-popup.speed-popup[data-vs-site="hdrezka"] {
   padding: 10px 16px 14px;
   animation: vs-panel-in 160ms ease-out;
 }
-.vs-tab-panel[aria-hidden="true"] { display: none; }
 
 .vs-section { margin-bottom: 18px; }
 .vs-section + .vs-section { margin-top: 18px; }
@@ -1789,7 +1790,8 @@ html[data-vs-theme="light"] #speed-popup.speed-popup[data-vs-site="hdrezka"] {
 .vs-toggle-track {
   position: absolute;
   inset: 0;
-  background: var(--vs-bg-track);
+  background: var(--vs-toggle-off-bg);
+  border: 1px solid var(--vs-toggle-off-border);
   border-radius: 10px;
   transition: background 180ms ease;
 }
@@ -1803,8 +1805,43 @@ html[data-vs-theme="light"] #speed-popup.speed-popup[data-vs-site="hdrezka"] {
   border-radius: 50%;
   transition: left 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.vs-toggle input:checked + .vs-toggle-track { background: var(--vs-toggle-on, #cc0000); }
+.vs-toggle input:checked + .vs-toggle-track {
+  background: var(--vs-toggle-on, #cc0000);
+  border-color: transparent;
+}
+.vs-toggle input:focus-visible + .vs-toggle-track {
+  outline: 2px solid var(--vs-text-primary);
+  outline-offset: 2px;
+}
 .vs-toggle input:checked ~ .vs-toggle-thumb { left: 16px; }
+
+@media (forced-colors: active) {
+  .vs-toggle-track,
+  .vs-toggle-thumb {
+    forced-color-adjust: none;
+  }
+  .vs-toggle-track {
+    background: Canvas;
+    border-color: ButtonText;
+  }
+  .vs-toggle-thumb { background: ButtonText; }
+  .vs-toggle input:checked + .vs-toggle-track {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .vs-toggle input:checked ~ .vs-toggle-thumb { background: HighlightText; }
+  .vs-toggle input:focus-visible + .vs-toggle-track { outline-color: ButtonText; }
+  .vs-tab[aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .vs-tab:focus-visible::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid ButtonText;
+  }
+}
 
 .vs-help-text { font-size: 12px; opacity: 0.85; margin: 6px 0 12px; line-height: 1.4; }
 
@@ -2337,6 +2374,13 @@ html[data-vs-theme="light"] #speed-popup.speed-popup[data-vs-site="hdrezka"] {
   }
 }
 
+html.iv-window-hidden .vs-gear-button.has-warning::after,
+html.iv-window-hidden .vs-hotkey-input:focus.capturing,
+html.iv-window-hidden .vs-status[data-state="warn"] .vs-status-dot,
+html.iv-window-hidden .vs-mirror-reach[data-reach='checking'] {
+  animation-play-state: paused !important;
+}
+
 /* Honour the user's OS-level "reduce motion" preference (Windows
    Settings > Accessibility > Visual effects, macOS System Settings >
    Accessibility > Display > Reduce motion). Strips animations and
@@ -2348,7 +2392,9 @@ html[data-vs-theme="light"] #speed-popup.speed-popup[data-vs-site="hdrezka"] {
   #speed-popup, #speed-notifications, #speed-notifications * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 }

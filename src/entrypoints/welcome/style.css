@@ -478,10 +478,6 @@ html, body {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
   animation: welcome-thumb-pulse 2.6s ease-in-out infinite;
 }
-@media (prefers-reduced-motion: reduce) {
-  .real-slider::-webkit-slider-thumb { animation: none; }
-  .real-slider::-moz-range-thumb { animation: none; }
-}
 .real-gear {
   width: 28px;
   height: 28px;
@@ -1115,11 +1111,25 @@ html, body {
   color: var(--vs-fg-dim);
 }
 
+html.iv-window-hidden .welcome-icon,
+html.iv-window-hidden .welcome-donate-heart {
+  animation-play-state: paused !important;
+}
+html.iv-window-hidden .real-slider::-webkit-slider-thumb {
+  animation-play-state: paused !important;
+}
+html.iv-window-hidden .real-slider::-moz-range-thumb {
+  animation-play-state: paused !important;
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
+    animation: none !important;
+    animation-delay: 0s !important;
+    transition: none !important;
+    transition-delay: 0s !important;
   }
+  .real-slider::-webkit-slider-thumb { animation: none !important; }
+  .real-slider::-moz-range-thumb { animation: none !important; }
 }
 /* Narrow viewport: collapse to single column. The grid still works
    structurally — annotations stack below the panel / settings replica

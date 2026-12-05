@@ -26,6 +26,7 @@ export const I18N_DICT = {
     // Brand identity in the menu/popup header — kept untranslated so it reads
     // as the app name, not a section that competes with the tab labels.
     'menu.title': 'HDRezka Speed',
+    'popup.loading': 'Loading settings…',
 
     // tabs.*
     'tabs.general': 'General',
@@ -147,7 +148,7 @@ export const I18N_DICT = {
     'welcome.hotkeys.saved': 'Saved',
     'welcome.donate.title': 'If it is useful — support the developer',
     'welcome.donate.body': 'Any tip is welcome and genuinely motivating. No ads, no tracking.',
-    'welcome.donate.cloudtips': 'Russian card · CloudTips',
+    'welcome.donate.cloudtips': 'Russian card, CloudTips',
     'welcome.donate.more': 'TON / USDT TRC20',
     'welcome.donate.more.tip':
       'Click the extension icon → "Support" tab to view TON / USDT addresses.',
@@ -436,8 +437,8 @@ export const I18N_DICT = {
     'behavior.dim_screens.calibrate.failed': 'Could not measure the monitors. Try again.',
     'behavior.dim_screens.sweep.card': 'Finding monitors',
     'behavior.dim_screens.sweep.seconds': '~{s} s',
-    'behavior.dim_screens.sweep.progress': 'Finding monitors… {done} of {total} · ~{s} s left',
-    'behavior.dim_screens.sweep.auto': 'Monitors rearranged — setting up dimming · ~{s} s',
+    'behavior.dim_screens.sweep.progress': 'Finding monitors… {done} of {total}, ~{s} s left',
+    'behavior.dim_screens.sweep.auto': 'Monitors rearranged — setting up dimming, ~{s} s',
     'behavior.dim_screens.sweep.auto_done': 'Found {n} monitor(s) — dimming the others',
     'behavior.volume_boost': 'Volume boost',
     'behavior.volume_boost.tip':
@@ -475,10 +476,10 @@ export const I18N_DICT = {
     'donate.cloudtips.tip': 'Pay by Russian card via CloudTips. Opens in a new tab.',
     'donate.ton': 'Toncoin (TON)',
     'donate.ton.tip': 'Show TON address',
-    'donate.ton.description': 'Free · ~5 sec',
+    'donate.ton.description': 'Free, ~5 sec',
     'donate.usdt': 'USDT (TRC20)',
     'donate.usdt.tip': 'Show USDT TRC20 address',
-    'donate.usdt.description': '~$1-3 fee · ~3 sec',
+    'donate.usdt.description': '~$1-3 fee, ~3 sec',
     'donate.crypto.step1': '1. Install a wallet:',
     'donate.crypto.step2': '2. Copy this address:',
     'donate.crypto.step3':
@@ -494,6 +495,7 @@ export const I18N_DICT = {
     // menu.*
     // Brand — same in both languages (see the EN note).
     'menu.title': 'HDRezka Speed',
+    'popup.loading': 'Загрузка настроек…',
 
     // tabs.*
     'tabs.general': 'Общие',
@@ -614,7 +616,7 @@ export const I18N_DICT = {
     'welcome.donate.title': 'Если расширение полезно — поддержите автора',
     'welcome.donate.body':
       'Любая сумма приветствуется и очень мотивирует. Никакой рекламы, никакого трекинга.',
-    'welcome.donate.cloudtips': 'Картой РФ · CloudTips',
+    'welcome.donate.cloudtips': 'Картой РФ, CloudTips',
     'welcome.donate.more': 'TON / USDT TRC20',
     'welcome.donate.more.tip':
       'Кликните иконку расширения → вкладка «Поддержать», там адреса TON / USDT.',
@@ -882,8 +884,8 @@ export const I18N_DICT = {
     'behavior.dim_screens.calibrate.failed': 'Не удалось измерить мониторы. Попробуйте ещё раз.',
     'behavior.dim_screens.sweep.card': 'Ищу мониторы',
     'behavior.dim_screens.sweep.seconds': '~{s} с',
-    'behavior.dim_screens.sweep.progress': 'Ищу мониторы… {done} из {total} · осталось ~{s} с',
-    'behavior.dim_screens.sweep.auto': 'Мониторы переставлены — настраиваю затемнение · ~{s} с',
+    'behavior.dim_screens.sweep.progress': 'Ищу мониторы… {done} из {total}, осталось ~{s} с',
+    'behavior.dim_screens.sweep.auto': 'Мониторы переставлены — настраиваю затемнение, ~{s} с',
     'behavior.dim_screens.sweep.auto_done': 'Найдено мониторов: {n} — затемняю остальные',
     'behavior.volume_boost': 'Усиление громкости',
     'behavior.volume_boost.tip':
@@ -920,10 +922,10 @@ export const I18N_DICT = {
     'donate.cloudtips.tip': 'Оплата картой РФ через CloudTips. Откроется в новой вкладке.',
     'donate.ton': 'Toncoin (TON)',
     'donate.ton.tip': 'Показать адрес TON',
-    'donate.ton.description': 'Бесплатно · ~5 сек',
+    'donate.ton.description': 'Бесплатно, ~5 сек',
     'donate.usdt': 'USDT (TRC20)',
     'donate.usdt.tip': 'Показать адрес USDT TRC20',
-    'donate.usdt.description': '~$1-3 комиссия · ~3 сек',
+    'donate.usdt.description': '~$1-3 комиссия, ~3 сек',
     'donate.crypto.step1': '1. Установите кошелёк:',
     'donate.crypto.step2': '2. Скопируйте этот адрес:',
     'donate.crypto.step3':

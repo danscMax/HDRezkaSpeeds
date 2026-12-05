@@ -109,7 +109,7 @@ function tryExecCommandClipboard(text: string): boolean {
 }
 
 /**
- * Build a crypto method block: toggle row (label · short description ·
+ * Build a crypto method block: toggle row (label, short description,
  * chevron) + an initially-collapsed detail panel underneath with the
  * recommended-wallet link, the address, and a Copy button.
  */
