@@ -130,7 +130,7 @@ function generalTab(opts: ModalRenderOptions): HTMLElement {
       'div',
       { class: 'vs-segmented', role: 'radiogroup', 'aria-label': t('general.slider_pos') },
       vsSegmentedOption(
-        { 'data-vs-pos': 'right', 'aria-pressed': sel('right'), title: t('general.pos.right.tip') },
+        { 'data-vs-pos': 'right', 'aria-checked': sel('right'), title: t('general.pos.right.tip') },
         vsIcon('panel-right', 13),
         ' ',
         t('general.pos.right'),
@@ -138,7 +138,7 @@ function generalTab(opts: ModalRenderOptions): HTMLElement {
       vsSegmentedOption(
         {
           'data-vs-pos': 'bottom',
-          'aria-pressed': sel('bottom'),
+          'aria-checked': sel('bottom'),
           title: t('general.pos.bottom.tip'),
         },
         vsIcon('panel-bottom', 13),
@@ -149,7 +149,7 @@ function generalTab(opts: ModalRenderOptions): HTMLElement {
         ? vsSegmentedOption(
             {
               'data-vs-pos': 'video',
-              'aria-pressed': sel('video'),
+              'aria-checked': sel('video'),
               title: t('general.pos.video.tip'),
             },
             vsIcon('tv', 13),
@@ -823,7 +823,6 @@ export function renderSettingsMenu(opts: ModalRenderOptions): DocumentFragment {
           class: 'vs-menu-lang-option',
           role: 'radio',
           'data-vs-lang': 'en',
-          'aria-pressed': settings.language === 'en' ? 'true' : 'false',
           'aria-checked': settings.language === 'en' ? 'true' : 'false',
           title: t('lang.tooltip_en'),
         },
@@ -836,7 +835,6 @@ export function renderSettingsMenu(opts: ModalRenderOptions): DocumentFragment {
           class: 'vs-menu-lang-option',
           role: 'radio',
           'data-vs-lang': 'ru',
-          'aria-pressed': settings.language === 'ru' ? 'true' : 'false',
           'aria-checked': settings.language === 'ru' ? 'true' : 'false',
           title: t('lang.tooltip_ru'),
         },

@@ -52,6 +52,13 @@ describe('UI canons', () => {
     const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
     expect(tabs.length).toBeGreaterThan(1);
     expect(tabs.map((tab) => getComputedStyle(tab).fontWeight)).toEqual(tabs.map(() => '600'));
+
+    const radios = Array.from(document.querySelectorAll('[role="radiogroup"] [role="radio"]'));
+    expect(radios.length).toBeGreaterThan(1);
+    for (const radio of radios) {
+      expect(['true', 'false']).toContain(radio.getAttribute('aria-checked'));
+      expect(radio.hasAttribute('aria-pressed')).toBe(false);
+    }
   });
 
   it('moves focus and selection through enabled tabs after the menu is replaced', () => {

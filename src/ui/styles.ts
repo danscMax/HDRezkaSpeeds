@@ -1178,7 +1178,7 @@ html[data-vs-theme="light"] .speed-value::after {
 .vs-menu-lang-option:hover {
   color: var(--vs-text-primary);
 }
-.vs-menu-lang-option[aria-pressed='true'] {
+.vs-menu-lang-option[aria-checked='true'] {
   background: var(--vs-accent, #ff0000);
   color: #fff;
 }
@@ -1585,21 +1585,21 @@ html[data-vs-theme="light"] #speed-popup.speed-popup[data-vs-site="hdrezka"] {
   justify-content: center;
   gap: 4px;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   transition: color 140ms ease, background 140ms ease;
 }
 .vs-segmented-option:hover { color: var(--vs-text-primary); }
-.vs-segmented-option[aria-pressed="true"] {
+.vs-segmented-option[aria-checked="true"] {
   background: var(--vs-menu-active-bg);
   color: var(--vs-menu-active-fg);
   box-shadow: var(--vs-menu-active-glow);
   font-weight: 600;
 }
-.vs-segmented-option[aria-pressed="true"]:hover {
+.vs-segmented-option[aria-checked="true"]:hover {
   filter: brightness(0.9);
   box-shadow: var(--vs-menu-active-glow-hover);
 }
-.vs-segmented-option[aria-pressed="true"] svg { color: var(--vs-accent, #ff0000); }
+.vs-segmented-option[aria-checked="true"] svg { color: var(--vs-accent, #ff0000); }
 
 /* Speed-preset toggle grid in the General tab. Each pill represents one
    value from SPEED_POOL filtered to the site's bounds. v0.3.5 audit
