@@ -102,8 +102,9 @@ describe('UI canons', () => {
     }
   });
 
-  it('ref-counts pauseAnimationsWhenHidden and keeps dispose idempotent', () => {
-    const origDesc = Object.getOwnPropertyDescriptor(Document.prototype, 'hidden');
+  it('ref-counts pauseAnimationsWhenHidden, removes listener on last dispose, and keeps dispose idempotent', () => {
+    const hadOwn = Object.hasOwn(document, 'hidden');
+    const ownDesc = hadOwn ? Object.getOwnPropertyDescriptor(document, 'hidden') : undefined;
     let hidden = true;
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
     try {
@@ -125,8 +126,13 @@ describe('UI canons', () => {
 
       d2();
       expect(document.documentElement.classList.contains('iv-window-hidden')).toBe(false);
+
+      // Listener must be fully detached after final dispose
+      hidden = true;
+      document.dispatchEvent(new Event('visibilitychange'));
+      expect(document.documentElement.classList.contains('iv-window-hidden')).toBe(false);
     } finally {
-      if (origDesc) Object.defineProperty(document, 'hidden', origDesc);
+      if (hadOwn && ownDesc) Object.defineProperty(document, 'hidden', ownDesc);
       else delete (document as unknown as { hidden?: boolean }).hidden;
       document.documentElement.classList.remove('iv-window-hidden');
     }

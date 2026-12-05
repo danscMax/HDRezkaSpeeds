@@ -8,7 +8,7 @@ const activeCounts = new Map<string, number>();
 const activeListeners = new Map<string, () => void>();
 
 export function pauseAnimationsWhenHidden(className = 'iv-window-hidden'): () => void {
-  if (typeof document === 'undefined') {
+  if (typeof document === 'undefined' || !document.documentElement) {
     return () => {};
   }
   const prev = activeCounts.get(className) ?? 0;
@@ -16,7 +16,7 @@ export function pauseAnimationsWhenHidden(className = 'iv-window-hidden'): () =>
 
   if (prev === 0) {
     const sync = () => {
-      document.documentElement.classList.toggle(className, document.hidden);
+      document.documentElement?.classList.toggle(className, document.hidden);
     };
     sync();
     document.addEventListener('visibilitychange', sync);
@@ -38,6 +38,6 @@ export function pauseAnimationsWhenHidden(className = 'iv-window-hidden'): () =>
       document.removeEventListener('visibilitychange', listener);
       activeListeners.delete(className);
     }
-    document.documentElement.classList.remove(className);
+    document.documentElement?.classList.remove(className);
   };
 }
