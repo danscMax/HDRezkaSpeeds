@@ -1,3 +1,5 @@
+@import '../../utils/themed-scrollbar.css';
+
 /* Popup shell -- shares the in-player modal styles via styles.ts injection.
    Only the popup shell sizing + the no-supported-page placeholder live here. */
 
@@ -58,11 +60,14 @@ html, body {
   max-width: 100vw;
 }
 html {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  --iv-scrollbar-size: 8px;
+  --iv-scrollbar-track: transparent;
+  --iv-scrollbar-thumb: rgba(255, 255, 255, 0.18);
+  --iv-scrollbar-thumb-hover: rgba(255, 255, 255, 0.28);
 }
 html[data-vs-theme="light"] {
-  scrollbar-color: rgba(0, 0, 0, 0.20) transparent;
+  --iv-scrollbar-thumb: rgba(0, 0, 0, 0.22);
+  --iv-scrollbar-thumb-hover: rgba(0, 0, 0, 0.34);
 }
 body {
   min-height: 0;
@@ -130,34 +135,7 @@ body {
   min-width: 44px;
   padding: 0 10px;
 }
-/* WebKit browsers (Chrome, Edge) need explicit ::-webkit-scrollbar rules;
-   `scrollbar-width: thin` alone is a Firefox-only hint. */
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-html::-webkit-scrollbar-track,
-body::-webkit-scrollbar-track {
-  background: transparent;
-}
-html::-webkit-scrollbar-thumb,
-body::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: 4px;
-}
-html::-webkit-scrollbar-thumb:hover,
-body::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.28);
-}
-html[data-vs-theme="light"]::-webkit-scrollbar-thumb,
-html[data-vs-theme="light"] body::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.22);
-}
-html[data-vs-theme="light"]::-webkit-scrollbar-thumb:hover,
-html[data-vs-theme="light"] body::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.34);
-}
+/* Scrollbar styling is handled by SharedCanons web-css/themed-scrollbar@1.1.1 (tokens above). */
 
 .vs-popup-loading,
 .vs-popup-empty {

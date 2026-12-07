@@ -1,3 +1,5 @@
+@import '../../utils/themed-scrollbar.css';
+
 /* Feedback page — opens in a new tab when the user clicks "Send
  * feedback" from the Diagnostics tab. Shares the welcome page's
  * visual idiom (cyan accent, light/dark via prefers-color-scheme)

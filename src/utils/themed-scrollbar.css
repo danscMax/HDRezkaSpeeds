@@ -1,0 +1,100 @@
+/* canon-source: web-css/themed-scrollbar@1.1.1 */
+/*
+ * Theme-aware cross-browser scrollbars & rounded scroll-shell pattern (`SharedCanons` P46).
+ *
+ * Works identically on light, dark, and multi-theme web apps (Chrome 121+, Edge/WebView2,
+ * Safari, Firefox) without triggering the Chrome 121+ spec trap where setting `scrollbar-color`
+ * or `scrollbar-width` globally silently disables `::-webkit-scrollbar` pseudo-elements.
+ *
+ * Host customization (optional, per theme on `html` / `html[data-theme="..."]` / `.dark`):
+ *   --iv-scrollbar-size: 6px;
+ *   --iv-scrollbar-track: transparent;
+ *   --iv-scrollbar-track-inset: 0px;
+ *   --iv-scrollbar-thumb: rgba(126, 227, 245, 0.26);
+ *   --iv-scrollbar-thumb-hover: rgba(126, 227, 245, 0.48);
+ *
+ * Rounded cards / sidebars / popovers (`border-radius >= 10px`) MUST NOT place `overflow-y: auto`
+ * directly on the rounded element (in both Firefox and Chromium the scrollbar track bleeds outside
+ * the corner arc). Use `.iv-scroll-shell` on the rounded outer container (`overflow: hidden` +
+ * vertical inset) and `.iv-scroll-body` on the inner scrollable wrapper.
+ *
+ * Defaults auto-adapt via `color-mix(in srgb, currentColor ...)` when host tokens are omitted,
+ * so even without per-theme overrides a dark surface never gets a light Windows scrollbar.
+ *
+ * Opt-out for an element that intentionally uses native OS chrome: `data-scrollbar="native"`.
+ */
+
+@layer base {
+  @media (forced-colors: none) {
+    :root {
+      --iv-scrollbar-size: 6px;
+      --iv-scrollbar-track: transparent;
+      --iv-scrollbar-track-inset: 0px;
+      --iv-scrollbar-thumb: color-mix(in srgb, currentColor 24%, transparent);
+      --iv-scrollbar-thumb-hover: color-mix(in srgb, currentColor 44%, transparent);
+    }
+
+    /* Chromium, WebView2, Safari: thin rounded pill thumb, zero Windows arrow buttons */
+    :where(*:not([data-scrollbar='native']))::-webkit-scrollbar {
+      width: var(--iv-scrollbar-size);
+      height: var(--iv-scrollbar-size);
+    }
+
+    :where(*:not([data-scrollbar='native']))::-webkit-scrollbar-track {
+      background: var(--iv-scrollbar-track);
+      margin-block: var(--iv-scrollbar-track-inset);
+    }
+
+    :where(*:not([data-scrollbar='native']))::-webkit-scrollbar-thumb {
+      background: var(--iv-scrollbar-thumb);
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background-clip: content-box;
+    }
+
+    :where(*:not([data-scrollbar='native']))::-webkit-scrollbar-thumb:hover {
+      background: var(--iv-scrollbar-thumb-hover);
+      background-clip: content-box;
+    }
+
+    :where(*:not([data-scrollbar='native']))::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    :where(*:not([data-scrollbar='native']))::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    /* Firefox (Gecko) and any browser without ::-webkit-scrollbar: standard CSS Scrollbars Level 1.
+       Uses `(-moz-appearance: none) or (not selector(::-webkit-scrollbar))` so:
+       - Firefox ALWAYS enters (even when Gecko parses ::-webkit-scrollbar for web-compat);
+       - Chromium 121+ and Safari evaluate FALSE and keep the custom ::-webkit-scrollbar pill thumb
+         without Windows Fluent arrow buttons. */
+    @supports (-moz-appearance: none) or (not selector(::-webkit-scrollbar)) {
+      :where(html, *:not([data-scrollbar='native'])) {
+        scrollbar-width: thin;
+        scrollbar-color: var(--iv-scrollbar-thumb) var(--iv-scrollbar-track);
+      }
+    }
+  }
+}
+
+@layer components {
+  /* Split rounded shell from scrollable body so scrollbar track never bleeds past rounded corners
+     in Firefox or Chromium (P46). Customize vertical clearance via `--iv-scroll-shell-inset`. */
+  :where(.iv-scroll-shell) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-block: var(--iv-scroll-shell-inset, 0.85rem);
+  }
+
+  :where(.iv-scroll-body) {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+}

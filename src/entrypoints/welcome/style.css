@@ -1,3 +1,5 @@
+@import '../../utils/themed-scrollbar.css';
+
 /* Welcome page — opened in a new tab on first install (background.ts ->
  * chrome.runtime.onInstalled with reason='install').
  *
