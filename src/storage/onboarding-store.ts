@@ -19,7 +19,7 @@
  * dismissible hints, in two tabs, once.
  */
 
-import type { StorageAdapter } from './adapter';
+import type { StorageAdapter } from '../app/contracts';
 
 export const ONBOARDING_HINT_KEY = 'vs-onboarding-hint-seen';
 

@@ -9,7 +9,7 @@
  * write never notifies settings subscribers / triggers a panel rerender.
  */
 
-import type { StorageAdapter } from './adapter';
+import type { StorageAdapter } from '../app/contracts';
 import { normalizeMirrorInput } from './mirrors-store';
 
 export const LAST_HOST_STORAGE_KEY = 'hdrezka-last-host';

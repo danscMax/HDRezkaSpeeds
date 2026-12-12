@@ -11,6 +11,7 @@
 
 import { browser } from 'wxt/browser';
 import type { AppContext } from '../../app/context';
+import type { Hotkey, SliderPosition } from '../../app/contracts';
 import { defaultPresetsFor } from '../../config';
 import type { Lang } from '../../i18n/dict';
 import { NEEDS_SCREEN_CALIBRATION } from '../../screens/dim-screens';
@@ -21,7 +22,7 @@ import {
   MAX_USER_MIRRORS,
   type MirrorRejectReason,
 } from '../../storage/mirrors-store';
-import { defaultSettings, type Hotkey, type SliderPosition } from '../../storage/types';
+import { defaultSettings } from '../../storage/types';
 import { exportSettingsToFile, openImportPicker } from './export-import';
 import type { HotkeyAction } from './hotkey-block';
 import type { ActiveTab } from './modal';

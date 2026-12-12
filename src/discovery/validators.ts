@@ -15,7 +15,8 @@
  * to reflect HD reality, threshold raised from 10 to 15.
  */
 
-import type { SelectorKey, ValidationResult, Validator } from './types';
+import type { SelectorKey } from '../app/contracts';
+import type { ValidationResult, Validator } from './types';
 
 // Audit 2026-05-09 sec C11: return a fresh result on every call. The
 // previous singleton `const ok = { ok: true, reasons: [] }` was returned

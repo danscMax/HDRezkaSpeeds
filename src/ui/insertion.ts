@@ -14,7 +14,7 @@
  */
 
 import type { AppContext } from '../app/context';
-import type { SliderPosition } from '../storage/types';
+import type { SliderPosition } from '../app/contracts';
 
 export type InsertionAnchor =
   | 'before-info' // sibling of infoElem

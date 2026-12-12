@@ -11,11 +11,16 @@
  */
 
 import type { AppContext } from '../app/context';
+import type {
+  DiagnosticReport,
+  DiscoveryMetrics,
+  HealthChecks,
+  KillSwitchSnapshot,
+  SelectorKey,
+} from '../app/contracts';
 import type { DiscoveryEngineImpl } from '../discovery/engine';
-import type { DiscoveryMetrics, SelectorKey } from '../discovery/types';
 import { Validators } from '../discovery/validators';
 import type { RatechangeMeter } from '../speed/meter';
-import type { DiagnosticReport, HealthChecks, KillSwitchSnapshot } from './types';
 
 export interface ReportDeps {
   ctx: AppContext;

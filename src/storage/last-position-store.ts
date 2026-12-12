@@ -17,7 +17,7 @@
  * (via isResumeworthy) so this stays pure and unit-testable.
  */
 
-import type { StorageAdapter } from './adapter';
+import type { StorageAdapter } from '../app/contracts';
 
 export const LAST_POSITION_STORAGE_KEY = 'hdrezka-last-position';
 

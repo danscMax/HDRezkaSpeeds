@@ -11,11 +11,7 @@
  * Ported from .user.js:771-798.
  */
 
-export interface RatechangeEvent {
-  at: number;
-  from: number | null;
-  to: number | null;
-}
+import type { RatechangeEvent } from '../app/contracts';
 
 export interface RatechangeMeter {
   tick(from: number | null | undefined, to: number | null | undefined): void;

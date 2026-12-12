@@ -13,7 +13,8 @@
  * Ported from .user.js:4134-4311.
  */
 
-import type { Site, Translator } from '../../app/ports';
+import type { Settings, Site } from '../../app/contracts';
+import type { Translator } from '../../app/ports';
 import { SPEED_POOL, speedBoundsFor } from '../../config';
 import { supportsInPlayerSlider } from '../../discovery/selectors';
 import {
@@ -21,7 +22,6 @@ import {
   DEFAULT_DIM_LEVEL,
   NEEDS_SCREEN_CALIBRATION,
 } from '../../screens/dim-screens';
-import type { Settings } from '../../storage/types';
 import { fragment, type HChild, h } from '../dom-h';
 import { vsIcon } from '../icons';
 import { renderDonateSection } from './donate-section';

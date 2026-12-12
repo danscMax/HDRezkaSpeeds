@@ -20,10 +20,11 @@
  * Ported from .user.js:1273-1452 with HDRezka selectors / metrics dropped.
  */
 
+import type { DiscoveryMetrics, SelectorKey } from '../app/contracts';
 import type { Logger, Site } from '../app/ports';
 import type { SelectorCacheImpl } from './cache';
 import { selectorsFor, substringFragmentsFor } from './selectors';
-import type { DiscoveryMetrics, ResolveResult, SelectorKey, Validator } from './types';
+import type { ResolveResult, Validator } from './types';
 
 export interface DiscoveryEngineDeps {
   site: Site;

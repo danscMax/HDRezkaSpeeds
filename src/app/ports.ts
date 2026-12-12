@@ -22,22 +22,23 @@
  * them in without touching the port surface.
  */
 
-export type Site = 'hdrezka';
+import type { DiagnosticReport, Settings, Site } from './contracts';
+
+export type {
+  DiagnosticReport,
+  Hotkey,
+  Lang,
+  Settings,
+  Site,
+  SliderPosition,
+  StorageAdapter,
+} from './contracts';
 
 // ---------------------------------------------------------------------------
-// Storage ports — hydrated sync getters, async writes (audit C1).
+// Storage ports -- hydrated sync getters, async writes (audit C1).
 // `init()` is the ONLY async surface. After it resolves, hot paths
 // (ratechange, hotkeys, click-handler) read state synchronously.
-//
-// The concrete Settings + Hotkey shapes live in src/storage/types.ts so
-// the storage layer can own its data model. We re-export them as types
-// (erased at runtime, no runtime dep cycle) so port consumers can stay
-// fully typed without crossing the abstraction.
 // ---------------------------------------------------------------------------
-
-export type { Hotkey, Settings, SliderPosition } from '../storage/types';
-
-import type { Settings } from '../storage/types';
 
 export interface SettingsStore {
   init(site: Site): Promise<void>;
@@ -110,10 +111,6 @@ export interface DiscoveryPort {
 // Wave 1.9 supplies the concrete impl. Settings/UI consume report() to
 // render the diagnostics tab.
 // ---------------------------------------------------------------------------
-
-export type { DiagnosticReport } from '../health/types';
-
-import type { DiagnosticReport } from '../health/types';
 
 export interface DiagnosticsPort {
   report(): DiagnosticReport;

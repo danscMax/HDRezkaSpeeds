@@ -7,9 +7,8 @@
  * without awaiting; persistence is fire-and-forget.
  */
 
-import type { Site } from '../app/ports';
+import type { Site, StorageAdapter } from '../app/contracts';
 import { speedBoundsFor, storageKeysFor } from '../config';
-import type { StorageAdapter } from './adapter';
 
 export interface SpeedStoreImpl {
   init(site: Site): Promise<void>;

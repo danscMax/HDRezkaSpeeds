@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { Hotkey } from '../../src/app/contracts';
 import {
   captureHotkey,
   formatHotkey,
@@ -6,7 +7,6 @@ import {
   matchesSingleHotkey,
   normalizeKeyName,
 } from '../../src/speed/hotkeys';
-import type { Hotkey } from '../../src/storage/types';
 
 function makeEvent(overrides: Partial<KeyboardEventInit> & { code: string }): KeyboardEvent {
   return new KeyboardEvent('keydown', {

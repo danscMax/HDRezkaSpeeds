@@ -9,7 +9,7 @@
  * Ported from .user.js:1879-1958.
  */
 
-import type { Hotkey } from '../storage/types';
+import type { Hotkey } from '../app/contracts';
 
 const KEY_DISPLAY: Record<string, string> = {
   Insert: 'Insert',

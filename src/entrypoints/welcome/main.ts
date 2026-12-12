@@ -15,6 +15,7 @@
  */
 
 import { browser } from 'wxt/browser';
+import type { Settings } from '../../app/contracts';
 import { storageKeysFor } from '../../config';
 import { detectBrowserLang } from '../../i18n/detect';
 import { type Lang, SUPPORTED_LANGS } from '../../i18n/dict';
@@ -22,7 +23,7 @@ import { createTranslator } from '../../i18n/translator';
 import { BUILTIN_MIRROR_HOSTS, builtinMatchPatterns } from '../../sites/mirror-hosts';
 import { captureHotkey, formatHotkey } from '../../speed/hotkeys';
 import { createBrowserStorageAdapter } from '../../storage/adapter';
-import { defaultSettings, type Settings } from '../../storage/types';
+import { defaultSettings } from '../../storage/types';
 import { type HChild, h, svgEl } from '../../ui/dom-h';
 import { vsFilledGearIcon, vsIcon } from '../../ui/icons';
 import { pauseAnimationsWhenHidden } from '../../utils/window-visibility';

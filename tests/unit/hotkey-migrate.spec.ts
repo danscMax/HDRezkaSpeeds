@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import type { Hotkey } from '../../src/app/contracts';
 import { normalizeHotkeys } from '../../src/storage/hotkey-migrate';
-import type { Hotkey } from '../../src/storage/types';
 
 const defaults: Hotkey[] = [{ ctrl: true, shift: false, alt: false, meta: false, key: 'KeyC' }];
 

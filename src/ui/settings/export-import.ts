@@ -11,7 +11,7 @@
  */
 
 import type { AppContext } from '../../app/context';
-import type { Settings } from '../../storage/types';
+import type { Settings } from '../../app/contracts';
 import { safeJsonParse } from '../../utils/safe-json';
 
 const FILENAME_PREFIX = 'hdrezka-speeds-settings';

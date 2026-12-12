@@ -2,6 +2,8 @@
  * Domain types for the discovery layer.
  */
 
+import type { DiscoverySource, SelectorKey } from '../app/contracts';
+
 export const SELECTOR_KEYS = [
   'video',
   'playerContainer',
@@ -9,11 +11,7 @@ export const SELECTOR_KEYS = [
   'leftControls',
   'rightControls',
   'infoElem',
-] as const;
-
-export type SelectorKey = (typeof SELECTOR_KEYS)[number];
-
-export type DiscoverySource = 'cache' | 'exact' | 'substring' | 'ancestor' | 'heuristic';
+] as const satisfies readonly SelectorKey[];
 
 export interface ValidationResult {
   ok: boolean;
@@ -45,14 +43,6 @@ export interface ResolveResult {
   selector: string;
   signature: string;
   confidence: number;
-}
-
-export interface DiscoveryMetrics {
-  cacheHits: number;
-  cacheMisses: number;
-  cachePurges: number;
-  /** Last source per key, e.g. { video: 'cache', playerContainer: 'heuristic' }. */
-  lastBySource: Partial<Record<SelectorKey, DiscoverySource | null>>;
 }
 
 export type Validator = (el: Element | null) => ValidationResult;

@@ -6,9 +6,9 @@
  * HTML strings reach a parser).
  */
 
+import type { Hotkey } from '../../app/contracts';
 import type { Translator } from '../../app/ports';
 import { formatHotkey } from '../../speed/hotkeys';
-import type { Hotkey } from '../../storage/types';
 import { h } from '../dom-h';
 import { type IconName, vsIcon } from '../icons';
 

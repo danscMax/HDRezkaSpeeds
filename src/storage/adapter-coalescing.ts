@@ -25,7 +25,7 @@
  * directly to inner.remove (W5.7).
  */
 
-import type { StorageAdapter } from './adapter';
+import type { StorageAdapter } from '../app/contracts';
 
 export interface CoalescingOptions {
   /** Coalesce window in ms. Default 200ms. */

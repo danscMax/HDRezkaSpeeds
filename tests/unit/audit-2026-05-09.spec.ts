@@ -5,9 +5,9 @@
 
 import { describe, expect, it, vi } from 'vitest';
 import type { AppContext } from '../../src/app/context';
+import type { StorageAdapter } from '../../src/app/contracts';
 import { Validators } from '../../src/discovery/validators';
 import { detectSite } from '../../src/sites/detect';
-import type { StorageAdapter } from '../../src/storage/adapter';
 import { createGmStorageAdapter } from '../../src/storage/adapter-gm';
 import { createSettingsStore } from '../../src/storage/settings-store';
 import { buildExportEnvelope, importSettingsFromText } from '../../src/ui/settings/export-import';

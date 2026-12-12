@@ -15,8 +15,8 @@
  * versa) on the same domain.
  */
 
+import type { StorageAdapter } from '../app/contracts';
 import { safeJsonParse } from '../utils/safe-json';
-import type { StorageAdapter } from './adapter';
 
 type GmGet = (key: string, defaultValue?: unknown) => unknown;
 type GmSet = (key: string, value: unknown) => void;

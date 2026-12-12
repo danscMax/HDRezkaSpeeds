@@ -19,9 +19,9 @@
  * dispose (audit C3).
  */
 
+import type { DiagnosticReport, HealthChecks } from '../app/contracts';
 import type { SelectorCacheImpl } from '../discovery/cache';
 import { buildReport, type ReportDeps } from './report';
-import type { DiagnosticReport, HealthChecks } from './types';
 
 const FIRST_RUN_MS = 5_000;
 const POLL_MS = 30_000;

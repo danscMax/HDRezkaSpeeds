@@ -31,6 +31,7 @@ const HC_IMPROVEMENT_ISSUE =
 
 import { CleanupRegistry } from './app/cleanup';
 import type { AppContext } from './app/context';
+import type { DiagnosticReport, StorageAdapter } from './app/contracts';
 import type { DiagnosticsPort, Logger as LoggerPort, Translator, UiPort } from './app/ports';
 import { SPEED_STEP, speedBoundsFor } from './config';
 import { createSelectorCache } from './discovery/cache';
@@ -39,7 +40,6 @@ import { Validators } from './discovery/validators';
 import { createHealthChecker } from './health/checker';
 import { createKillSwitch } from './health/kill-switch';
 import { reportToClipboardText } from './health/report';
-import type { DiagnosticReport } from './health/types';
 import { detectBrowserLang } from './i18n/detect';
 import { createTranslator } from './i18n/translator';
 import { CAN_DIM_SCREENS, DEFAULT_DIM_LEVEL } from './screens/dim-screens';
@@ -62,7 +62,7 @@ import {
 import { matchesHotkeyArray } from './speed/hotkeys';
 import { createRatechangeMeter } from './speed/meter';
 import { applyVolumeBoost } from './speed/volume-boost';
-import { createBrowserStorageAdapter, type StorageAdapter } from './storage/adapter';
+import { createBrowserStorageAdapter } from './storage/adapter';
 import { createCoalescingAdapter } from './storage/adapter-coalescing';
 import { writeLastWorkingHost } from './storage/last-host-store';
 import {

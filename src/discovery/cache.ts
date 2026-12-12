@@ -20,9 +20,9 @@
  * cementing a "lucky" wrong match into the cache.
  */
 
+import type { SelectorKey, StorageAdapter } from '../app/contracts';
 import { SELECTOR_CACHE_PREFIX } from '../config';
-import type { StorageAdapter } from '../storage/adapter';
-import type { CacheEntry, SelectorKey } from './types';
+import type { CacheEntry } from './types';
 
 export interface SelectorCacheImpl {
   hydrate(): Promise<void>;

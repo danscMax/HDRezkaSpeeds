@@ -11,6 +11,7 @@
  */
 
 import { browser } from 'wxt/browser';
+import type { Settings } from '../../app/contracts';
 import type { Translator } from '../../app/ports';
 import {
   FALLBACK_CONTACT_EMAIL,
@@ -22,7 +23,6 @@ import { detectBrowserLang } from '../../i18n/detect';
 import type { Lang } from '../../i18n/dict';
 import { createTranslator } from '../../i18n/translator';
 import { createBrowserStorageAdapter } from '../../storage/adapter';
-import type { Settings } from '../../storage/types';
 import { h } from '../../ui/dom-h';
 import { vsIcon } from '../../ui/icons';
 import { reviewUrl, shouldOfferReview } from '../../ui/surface-policy';

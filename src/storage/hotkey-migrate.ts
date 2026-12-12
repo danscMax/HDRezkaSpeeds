@@ -8,7 +8,7 @@
  * sees one shape.
  */
 
-import type { Hotkey } from './types';
+import type { Hotkey } from '../app/contracts';
 
 /**
  * Treat any non-Hotkey-shaped input as missing. The match is structural:

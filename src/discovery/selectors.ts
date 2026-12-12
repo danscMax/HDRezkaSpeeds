@@ -11,8 +11,7 @@
  *   - Series episode lists and post info live under b-content__* classes
  */
 
-import type { Site } from '../app/ports';
-import type { SelectorKey } from './types';
+import type { SelectorKey, Site } from '../app/contracts';
 
 export type SelectorMap = Partial<Record<SelectorKey, readonly string[]>>;
 

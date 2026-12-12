@@ -18,8 +18,8 @@
  * last-write-wins plus sanitize-on-read keeps every reader consistent).
  */
 
+import type { StorageAdapter } from '../app/contracts';
 import { BUILTIN_MIRROR_HOSTS, isCoveredByHostList } from '../sites/mirror-hosts';
-import type { StorageAdapter } from './adapter';
 
 export const MIRRORS_STORAGE_KEY = 'hdrezka-user-mirrors';
 

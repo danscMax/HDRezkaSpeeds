@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { AppContext } from '../../src/app/context';
-import { defaultSettings, type Settings } from '../../src/storage/types';
+import type { Settings } from '../../src/app/contracts';
+import { defaultSettings } from '../../src/storage/types';
 import { buildExportEnvelope, importSettingsFromText } from '../../src/ui/settings/export-import';
 
 /** Minimal AppContext stub: export/import only touch settingsStore + site. */

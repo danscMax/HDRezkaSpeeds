@@ -23,10 +23,15 @@
 import { browser } from 'wxt/browser';
 import { CleanupRegistry } from '../../app/cleanup';
 import type { AppContext } from '../../app/context';
-import type { DiagnosticsPort, DiscoveryPort, Site, UiPort } from '../../app/ports';
+import type {
+  DiagnosticReport,
+  DiagnosticsPort,
+  DiscoveryPort,
+  Site,
+  UiPort,
+} from '../../app/ports';
 import { storageKeysFor } from '../../config';
 import { hasAnySiteAccess } from '../../health/permission-badge';
-import type { DiagnosticReport } from '../../health/types';
 import { detectBrowserLang } from '../../i18n/detect';
 import { createTranslator } from '../../i18n/translator';
 import { detectSite } from '../../sites/detect';

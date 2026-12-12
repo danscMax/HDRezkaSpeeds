@@ -30,11 +30,10 @@
  *     guesses across a project boundary.
  */
 
-import type { Site } from '../app/ports';
+import type { Settings, Site } from '../app/contracts';
 import { storageKeysFor, TM_MIGRATION_FLAG } from '../config';
 import type { SettingsStoreImpl } from './settings-store';
 import type { SpeedStoreImpl } from './speed-store';
-import type { Settings } from './types';
 
 export interface TmMigrationResult {
   /** True when this run actually imported something (settings or speed). */

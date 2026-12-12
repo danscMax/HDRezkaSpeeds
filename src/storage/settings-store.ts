@@ -9,13 +9,12 @@
  *   mirror updated synchronously inside `update()`.
  */
 
-import type { Site } from '../app/ports';
+import type { Settings, Site, StorageAdapter } from '../app/contracts';
 import { storageKeysFor } from '../config';
 import { detectBrowserLang } from '../i18n/detect';
 import { type Lang, SUPPORTED_LANGS } from '../i18n/dict';
-import type { StorageAdapter } from './adapter';
 import { normalizeHotkeys } from './hotkey-migrate';
-import { defaultSettings, type Settings } from './types';
+import { defaultSettings } from './types';
 
 export interface SettingsStoreImpl {
   init(site: Site): Promise<void>;

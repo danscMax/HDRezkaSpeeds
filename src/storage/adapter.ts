@@ -11,14 +11,7 @@
  */
 
 import { browser } from 'wxt/browser';
-
-export interface StorageAdapter {
-  /** Resolve to the stored value, or `defaultValue` if the key is absent. */
-  get<T>(key: string, defaultValue: T): Promise<T>;
-  /** Persist value. Resolves once the write is committed. */
-  set(key: string, value: unknown): Promise<void>;
-  remove(key: string): Promise<void>;
-}
+import type { StorageAdapter } from '../app/contracts';
 
 /**
  * MV3 dev-reload safety: after the extension is reloaded (or the user

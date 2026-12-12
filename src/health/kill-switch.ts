@@ -16,7 +16,7 @@
  */
 
 import type { AppContext } from '../app/context';
-import type { KillSwitchSnapshot } from './types';
+import type { KillSwitchSnapshot } from '../app/contracts';
 
 export interface KillSwitch {
   isDiscoveryEnabled(): boolean;
