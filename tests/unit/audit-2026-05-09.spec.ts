@@ -147,20 +147,29 @@ describe('audit C9: SettingsStore rolls back on persist failure', () => {
     const ctx = makeCtx(adapter);
     await ctx.settingsStore.init('hdrezka');
 
+    const started: number[] = [];
     const writes: number[] = [];
     let counter = 0;
+    let releaseFirst!: () => void;
+    const firstGate = new Promise<void>((resolve) => {
+      releaseFirst = resolve;
+    });
     const original = adapter.set.bind(adapter);
     adapter.set = vi.fn(async (k, v) => {
       const my = ++counter;
-      await new Promise((r) => setTimeout(r, my === 1 ? 20 : 1));
+      started.push(my);
+      if (my === 1) await firstGate;
       writes.push(my);
       return original(k, v);
     });
 
-    await Promise.all([
-      ctx.settingsStore.update({ rememberSpeed: false }),
-      ctx.settingsStore.update({ rememberSpeed: true }),
-    ]);
+    const first = ctx.settingsStore.update({ rememberSpeed: false });
+    const second = ctx.settingsStore.update({ rememberSpeed: true });
+    await Promise.resolve();
+    // Second write must wait behind the first in the serialization chain.
+    expect(started).toEqual([1]);
+    releaseFirst();
+    await Promise.all([first, second]);
     expect(writes).toEqual([1, 2]);
     expect(ctx.settingsStore.getKey('rememberSpeed')).toBe(true);
   });
