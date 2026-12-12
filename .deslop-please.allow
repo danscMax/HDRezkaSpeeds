@@ -1,0 +1,13 @@
+# Existing architectural debt suppressed by `deslop-please --allow`.
+# Fixing an entry here never fails CI; new issues not listed here fail.
+#
+# shallow-module: every exported function in src/sites, src/speed, and src/storage
+# is genuine public API called from src/ or unit tests (no fake facades or hidden API).
+shallow-module hdrezka-speeds/src/sites
+shallow-module hdrezka-speeds/src/speed
+shallow-module hdrezka-speeds/src/storage
+# wide-directory: flat Vitest unit test directory (30 spec files).
+wide-directory tests/unit/
+# time-in-test: browser Playwright smoke test and store screenshot generator need real waits/timestamps.
+time-in-test tests/smoke/extension-loads.spec.ts
+time-in-test tests/store-screenshots/render.mjs
