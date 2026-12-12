@@ -8,6 +8,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     environment: 'happy-dom',
+    css: true,
     include: ['tests/unit/**/*.spec.ts'],
     exclude: ['tests/smoke/**', 'node_modules/**', '.output/**', '.wxt/**'],
     globals: false,
